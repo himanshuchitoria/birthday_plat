@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: birthday-realtime
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+    healthCheckPath: /health
+    # WebSockets are supported automatically for Web Services on Render

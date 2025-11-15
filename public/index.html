@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hear & See — Birthday Realtime</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <!-- Remote videos are appended to #remotes by app.js when ontrack fires; autoplay often needs a user gesture on mobile -->
+</head>
+<body>
+  <div class="card">
+    <header class="header">
+      <h1>Hear & See</h1>
+      <div class="controls">
+        <select id="camera" aria-label="Select camera"></select>
+        <select id="microphone" aria-label="Select microphone"></select>
+        <button id="start" class="primary" aria-label="Start camera and microphone">Start</button>
+        <button id="stop" class="danger" aria-label="Stop camera and microphone" disabled>Stop</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Local preview is muted to avoid echo; playsinline improves mobile behavior -->
+      <video id="preview" autoplay playsinline muted></video>
+
+      <div class="panel">
+        <h3>Audio level</h3>
+        <div class="meter"><div id="bar" class="bar"></div></div>
+
+        <div class="room" style="margin-top:12px">
+          <label>Room ID
+            <input id="room" value="demo-room" autocomplete="off" />
+          </label>
+          <label>My ID
+            <input id="me" autocomplete="off" />
+          </label>
+          <button id="connect" class="primary" aria-label="Connect to room">Connect</button>
+          <button id="disconnect" class="danger" aria-label="Disconnect from room" disabled>Disconnect</button>
+        </div>
+
+        <div class="tips">
+          <ul>
+            <li>Click Start first on both devices, then Connect with the same Room ID so your offers include tracks. [Help]</li>
+            <li>If remote tiles don’t appear, open DevTools and confirm SIGNAL offer/answer/ice logs, ICE state connected/completed, and ONTRACK events. [Help]</li>
+            <li>For cross‑network tests, add TURN servers in app.js iceServers for reliability; LAN tests often work with STUN only. [Help]</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <h3 style="margin:14px 0 6px 2px">Remote participants</h3>
+    <section class="remotes" id="remotes" aria-live="polite" aria-label="Remote video grid">
+      <!-- Remote <video> elements appear here; app.js creates <video id="v-<peerId>">, sets srcObject, and calls video.play() -->
+    </section>
+
+    <footer class="footer">
+      Use HTTPS for non‑localhost origins to get full camera/mic behavior; localhost is already a secure context. [Info]
+    </footer>
+  </div>
+
+  <!-- Load logic last so DOM exists; app.js attaches media, signaling, and ontrack handlers -->
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "birthday-realtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single-service WebRTC mesh demo with static client and WebSocket signaling on Render",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "dependencies": {
+    "express": "4.19.2",
+    "ws": "8.18.0",
+    "helmet": "7.1.0",
+    "morgan": "1.10.0",
+    "compression": "1.7.4"
+  }
+}
